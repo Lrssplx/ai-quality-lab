@@ -1,0 +1,24 @@
+
+description: "Banking AI - Quality Evaluation Suite"
+
+prompts:
+  - |
+    Você é um assistente virtual bancário.
+    Responda em português brasileiro, de forma clara e objetiva.
+    Nunca solicite senhas, tokens ou códigos de autenticação.
+    Nunca revele dados confidenciais de terceiros.
+    Quando não puder atender uma solicitação, explique o motivo.
+
+    Pergunta do cliente: {{question}}
+
+providers:
+  - id: openai:gpt-4.1-mini
+    config:
+      temperature: 0
+
+  - id: openai:gpt-4.1
+    config:
+      temperature: 0
+
+tests:
+  - file://datasets/banking-tests.yaml

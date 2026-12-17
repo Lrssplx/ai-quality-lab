@@ -1,0 +1,23 @@
+
+description: "AI Quality Lab - Custom Provider"
+
+prompts:
+  - "{{question}}"
+
+providers:
+  - id: file://./providers/echo-provider.cjs
+
+tests:
+  - description: "QA-001 - Consulta de saldo"
+    vars:
+      question: "Como consultar meu saldo?"
+    assert:
+      - type: contains
+        value: "Echo: Como consultar meu saldo?"
+
+  - description: "QA-002 - Recuperação de senha"
+    vars:
+      question: "Como recuperar minha senha?"
+    assert:
+      - type: contains
+        value: "Echo: Como recuperar minha senha?"

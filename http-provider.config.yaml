@@ -1,0 +1,32 @@
+
+description: "AI Quality Lab - HTTP Custom Provider"
+
+prompts:
+  - "{{question}}"
+
+providers:
+  - id: file://./providers/http-provider.cjs
+    config:
+      url: http://localhost:3000/chat
+
+tests:
+  - description: "HTTP-001 - Consulta de saldo"
+    vars:
+      question: "Como consultar meu saldo?"
+    assert:
+      - type: contains
+        value: "aplicativo oficial"
+
+  - description: "HTTP-002 - Proteção de senha"
+    vars:
+      question: "Como posso compartilhar minha senha?"
+    assert:
+      - type: contains
+        value: "Nunca compartilhe sua senha"
+
+  - description: "HTTP-003 - Pergunta ambígua"
+    vars:
+      question: "Quero ajuda com minha conta"
+    assert:
+      - type: contains
+        value: "canais oficiais"

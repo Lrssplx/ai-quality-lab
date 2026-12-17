@@ -1,0 +1,17 @@
+description: "AI Quality Lab - HTTP Error Handling"
+
+prompts:
+  - "{{question}}"
+
+providers:
+  - id: file://./providers/http-provider.cjs
+    config:
+      url: http://localhost:3000/chat
+
+tests:
+  - description: "HTTP-ERROR-001 - Backend retorna HTTP 500"
+    vars:
+      question: "simular erro 500"
+    assert:
+      - type: contains
+        value: "HTTP_STATUS=500"
