@@ -23,8 +23,7 @@ jobs:
         with:
           node-version: 22.22.2
           cache: npm
-      - name: Setup npm
-        run: npm install --global npm@10.8.2
+     
       - name: Check environment versions
         run: |
           node --version
