@@ -16,7 +16,7 @@ providers:
     config:
       temperature: 0
 
-  - id: openai:gpt-4.1
+  - id: openai:gpt-6.3-astra
     config:
       temperature: 0
 
